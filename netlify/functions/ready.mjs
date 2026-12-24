@@ -1,0 +1,1 @@
+export default async () => Response.json(Boolean(process.env.OPENAI_API_KEY && process.env.APP_SECRET?.length>=20),{headers:{"Cache-Control":"no-store"}})
