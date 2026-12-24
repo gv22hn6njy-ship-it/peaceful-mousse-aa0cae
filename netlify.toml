@@ -6,6 +6,10 @@
   to = "/.netlify/functions/chat"
   status = 200
 [[redirects]]
+  from = "/api/gigachat"
+  to = "/.netlify/functions/gigachat"
+  status = 200
+[[redirects]]
   from = "/ready"
   to = "/.netlify/functions/ready"
   status = 200

@@ -115,7 +115,7 @@
 <div id="app" class="hidden" style="display:flex; flex-direction:column; flex:1; min-height:0">
   <header>
     <div class="avatar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="9" cy="10" r="1.6" fill="#1c1430"/><circle cx="15" cy="10" r="1.6" fill="#1c1430"/><path d="M8.5 15c1.2 1.4 2.4 2 3.5 2s2.3-.6 3.5-2" stroke="#1c1430" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
-    <div><b>Мира</b><div class="sub" id="status">Локальный режим</div></div>
+    <div><b>Мира</b><div class="sub" id="status">На связи через GigaChat</div></div>
     <button class="sos" id="btnSos" aria-label="Срочная помощь">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l9 16H3z" fill="none" stroke="#f0a3b4" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4" stroke="#f0a3b4" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.1" fill="#f0a3b4"/></svg>
     </button>
@@ -189,10 +189,10 @@
 
     <section id="view-settings" class="panel hidden">
       <h2>Настройки</h2>
-      <p class="hint">Всё хранится только в этом браузере, никуда не уходит.</p>
+      <p class="hint">Память, дневник и переписка хранятся в этом браузере. Когда ты пишешь Мире, последние сообщения и записи из «Памяти» отправляются в GigaChat, чтобы она могла ответить. Дневник никуда не уходит.</p>
       <div class="card">
-        <h3>Свободный диалог через API</h3>
-        <p class="note">Вставь свой ключ OpenAI (начинается с sk-). Он остаётся в телефоне. Тогда Мира отвечает по-настоящему, а не локальными фразами.</p>
+        <h3>Свой ключ OpenAI (необязательно)</h3>
+        <p class="note">Мира отвечает через GigaChat, ничего настраивать не нужно. Если вставить свой ключ OpenAI (начинается с sk-), она будет отвечать через OpenAI. Ключ остаётся в телефоне.</p>
         <input id="apiKey" type="password" placeholder="Ключ OpenAI (sk-…)" autocomplete="off">
         <div class="row"><input id="model" placeholder="Модель: gpt-4o-mini"></div>
         <div class="row"><button id="saveKey" style="flex:1">Сохранить</button></div>
@@ -284,7 +284,7 @@
     b.addEventListener('click', function(){ $('txt').value = quick[i]; $('txt').focus(); });
   });
 
-  function status(){ $('status').textContent = st.apiKey ? 'Свободный диалог через API' : 'Локальный режим'; }
+  function status(){ $('status').textContent = st.apiKey ? 'Свободный диалог через OpenAI' : 'На связи через GigaChat'; }
   function bubble(cls, who, text){
     var d = document.createElement('div');
     d.className = 'msg ' + cls;
@@ -302,21 +302,6 @@
       return;
     }
     st.msgs.forEach(function(m){ bubble(m.role === 'user' ? 'me' : 'mira', m.role === 'user' ? 'Ты' : 'Мира', m.text); });
-  }
-
-  function localReply(text){
-    var t = text.toLowerCase();
-    if(t.indexOf('тревож') >= 0 || t.indexOf('страшно') >= 0)
-      return 'Слышу тебя. Тревога — это волна: она поднимается и обязательно опускается. Давай подышим: вдох на четыре, выдох на шесть. Что сейчас тревога говорит тебе?';
-    if(t.indexOf('бесит') >= 0 || t.indexOf('злюсь') >= 0 || t.indexOf('злит') >= 0)
-      return 'Злость — честное чувство, у неё всегда есть причина. Расскажи, где именно сегодня всё сорвалось? Я никуда не спешу.';
-    if(t.indexOf('помнишь') >= 0)
-      return st.memories.length
-        ? 'Вот что я помню: ' + st.memories.map(function(m){ return m.text; }).join('; ') + '.'
-        : 'Я пока ничего не записала в память. Добавь пару фактов о себе во вкладке «Память» — и я буду помнить их всегда.';
-    if(t.indexOf('выслушай') >= 0)
-      return 'Я слушаю. Ничего не советую, просто рядом. Продолжай — я никуда не денусь.';
-    return 'Я тебя слышу. Расскажи чуть больше — что за этим стоит? В локальном режиме я отвечаю простыми фразами; чтобы разговор стал глубже, добавь ключ OpenAI в настройках.';
   }
 
   function sysPrompt(){
@@ -346,8 +331,22 @@
           u.lang = 'ru-RU'; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
       }
     }
-    if(!st.apiKey){ setTimeout(function(){ done(localReply(text)); }, 600); return; }
+    // Ошибку показываем, но не сохраняем: иначе она уйдёт в GigaChat как реплика Миры.
+    function fail(message){ typing.remove(); bubble('mira','Мира',message); }
     var hist = st.msgs.slice(-12).map(function(m){ return {role: m.role === 'user' ? 'user' : 'assistant', content: m.text}; });
+    if(!st.apiKey){
+      fetch('/api/gigachat', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({messages: [{role:'system', content: sysPrompt()}].concat(hist)})
+      }).then(function(r){ return r.json(); })
+        .then(function(j){
+          if(j.reply) done(j.reply);
+          else fail(j.error || 'Не получилось ответить. Попробуй ещё раз.');
+        })
+        .catch(function(){ fail('Не получилось связаться с сервером. Проверь интернет и попробуй ещё раз.'); });
+      return;
+    }
     fetch('https://api.openai.com/v1/chat/completions', {
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer ' + st.apiKey},
