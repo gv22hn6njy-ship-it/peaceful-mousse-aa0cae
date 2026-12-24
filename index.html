@@ -17,7 +17,7 @@
     border-radius:14px; padding:10px 14px; cursor:pointer; transition:background .2s, transform .1s}
   button:active{transform:scale(.97)}
   button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-  input,textarea{font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line);
+  select,input,textarea{font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line);
     border-radius:12px; padding:10px 12px; width:100%}
   ::placeholder{color:#7a7191}
   .hidden{display:none !important}
@@ -191,6 +191,20 @@
       <h2>Настройки</h2>
       <p class="hint">Память, дневник и переписка хранятся в этом браузере. Когда ты пишешь Гертруде, последние сообщения и записи из «Памяти» отправляются в GigaChat, чтобы она могла ответить. Дневник никуда не уходит.</p>
       <div class="card">
+        <h3>Кто отвечает за ум</h3>
+        <p class="note">По умолчанию — ГигаЧат: бесплатно, настраивать ничего не нужно. Захочешь другой вариант — выбери его и вставь ключ. Ключ остаётся только в твоём телефоне.</p>
+        <div class="row">
+          <select id="provider" style="width:100%">
+            <option value="giga">ГигаЧат — бесплатно, по умолчанию</option>
+            <option value="openrouter">OpenRouter — бесплатные модели</option>
+            <option value="openai">OpenAI — свой платный ключ</option>
+          </select>
+        </div>
+        <div class="row" id="orFields"><input id="orKey" type="password" placeholder="Ключ OpenRouter" autocomplete="off"></div>
+        <div class="row" id="orFields2"><input id="orModel" placeholder="Модель: meta-llama/llama-3.3-70b-instruct:free"></div>
+        <div class="row"><button id="saveProv" style="flex:1">Сохранить</button></div>
+      </div>
+      <div class="card">
         <h3>Свой ключ OpenAI (необязательно)</h3>
         <p class="note">Гертруда отвечает через GigaChat, ничего настраивать не нужно. Если вставить свой ключ OpenAI (начинается с sk-), она будет отвечать через OpenAI. Ключ остаётся в телефоне.</p>
         <input id="apiKey" type="password" placeholder="Ключ OpenAI (sk-…)" autocomplete="off">
@@ -241,6 +255,7 @@
   var DEFAULT_PASS = 'gertruda123';
   var LS = 'mira_state_v1';
   var st = {pass: DEFAULT_PASS, apiKey:'', model:'gpt-4o-mini', voiceOn:false,
+            provider:'giga', orKey:'', orModel:'',
             memories:[], diary:[], msgs:[]};
   try{ var raw = localStorage.getItem(LS); if(raw){ var p = JSON.parse(raw);
     for(var k in st){ if(p[k] !== undefined) st[k] = p[k]; } } }catch(e){}
@@ -284,7 +299,16 @@
     b.addEventListener('click', function(){ $('txt').value = quick[i]; $('txt').focus(); });
   });
 
-  function status(){ $('status').textContent = st.apiKey ? 'Свободный диалог через OpenAI' : 'На связи через GigaChat'; }
+  function status(){
+    var prov = st.provider || 'giga';
+    var t = 'На связи через GigaChat';
+    if(prov === 'openrouter' && st.orKey) t = 'Свободный диалог через OpenRouter';
+    else if(prov === 'openai' && st.apiKey) t = 'Свободный диалог через OpenAI';
+    $('status').textContent = t;
+    var or = (prov === 'openrouter');
+    if($('orFields')) $('orFields').style.display = or ? '' : 'none';
+    if($('orFields2')) $('orFields2').style.display = or ? '' : 'none';
+  }
   function bubble(cls, who, text){
     var d = document.createElement('div');
     d.className = 'msg ' + cls;
@@ -306,7 +330,7 @@
 
   function sysPrompt(){
     var mem = st.memories.length ? ' Ты помнишь о человеке: ' + st.memories.map(function(m){ return m.text; }).join('; ') + '.' : '';
-    return 'Ты — Гертруда. Умная, острая на язык близкая подруга: говоришь по-русски живо и развёрнуто, с подколами, иронией и крепким словцом, когда это в тему. Не отделывайся дежурными фразами и не отвечай одной строчкой: в каждом ответе — твоё настоящее мнение, реакция и продолжение разговора. Вникай в то, что рассказывает человек, задавай уточняющие вопросы, шути в тон, но чушь не неси: если не знаешь или не уверена — так и скажи. Без нотаций, без диагнозов, без занудства. Ты не психолог: если человек в реальной опасности, сбавь шутки и мягко отправь за живой помощью.' + mem;
+    return 'Ты — Гертруда. Умная, острая на язык близкая подруга: говоришь по-русски живо и развёрнуто, с подколами, иронией и крепким словцом, когда это в тему. Не отделывайся дежурными фразами и не отвечай одной строчкой: в каждом ответе — твоё настоящее мнение, реакция и продолжение разговора. Вникай в то, что рассказывает человек, задавай уточняющие вопросы, шути в тон, но чушь не неси: если не знаешь или не уверена — так и скажи. Держи в голове весь диалог: помни, о чём вы говорили раньше, подхватывай прошлые темы, не переспрашивай то, что тебе уже рассказывали, — так общается близкий человек. Без нотаций, без диагнозов, без занудства. Ты не психолог: если человек в реальной опасности, сбавь шутки и мягко отправь за живой помощью.' + mem;
   }
 
   function send(){
@@ -333,30 +357,44 @@
     }
     // Ошибку показываем, но не сохраняем: иначе она уйдёт в GigaChat как реплика Гертруды.
     function fail(message){ typing.remove(); bubble('mira','Гертруда',message); }
-    var hist = st.msgs.slice(-12).map(function(m){ return {role: m.role === 'user' ? 'user' : 'assistant', content: m.text}; });
-    if(!st.apiKey){
-      fetch('/api/gigachat', {
+    var hist = st.msgs.slice(-30).map(function(m){ return {role: m.role === 'user' ? 'user' : 'assistant', content: m.text}; });
+    var prov = st.provider || 'giga';
+    if(prov === 'openrouter' && st.orKey){
+      fetch('https://openrouter.ai/api/v1/chat/completions', {
         method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({messages: [{role:'system', content: sysPrompt()}].concat(hist)})
-      }).then(function(r){ return r.json(); })
-        .then(function(j){
-          if(j.reply) done(j.reply);
-          else fail(j.error || 'Не получилось ответить. Попробуй ещё раз.');
+        headers:{'Content-Type':'application/json','Authorization':'Bearer ' + st.orKey},
+        body: JSON.stringify({model: st.orModel || 'meta-llama/llama-3.3-70b-instruct:free', messages: [{role:'system', content: sysPrompt()}].concat(hist), max_tokens: 700, temperature: 0.9})
+      }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+        .then(function(res){
+          if(res.ok && res.j.choices && res.j.choices[0]) done(res.j.choices[0].message.content.trim());
+          else fail('OpenRouter не принял запрос: ' + ((res.j && res.j.error && (res.j.error.message || res.j.error.code)) || 'ошибка API'));
         })
-        .catch(function(){ fail('Не получилось связаться с сервером. Проверь интернет и попробуй ещё раз.'); });
+        .catch(function(){ fail('Не получилось дотянуться до OpenRouter. Проверь интернет и попробуй ещё раз.'); });
       return;
     }
-    fetch('https://api.openai.com/v1/chat/completions', {
+    if(prov === 'openai' && st.apiKey){
+      fetch('https://api.openai.com/v1/chat/completions', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer ' + st.apiKey},
+        body: JSON.stringify({model: st.model || 'gpt-4o-mini', messages: [{role:'system', content: sysPrompt()}].concat(hist), max_tokens: 700, temperature: 0.9})
+      }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+        .then(function(res){
+          if(res.ok && res.j.choices && res.j.choices[0]) done(res.j.choices[0].message.content.trim());
+          else fail('Ключ или модель не приняли мой запрос. Проверь настройки: ' + ((res.j && res.j.error && res.j.error.message) || 'ошибка API'));
+        })
+        .catch(function(){ fail('Не получилось дотянуться до API — проверь интернет и ключ в настройках.'); });
+      return;
+    }
+    fetch('/api/gigachat', {
       method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer ' + st.apiKey},
-      body: JSON.stringify({model: st.model || 'gpt-4o-mini', messages: [{role:'system', content: sysPrompt()}].concat(hist), max_tokens: 700, temperature: 0.9})
-    }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
-      .then(function(res){
-        if(res.ok && res.j.choices && res.j.choices[0]) done(res.j.choices[0].message.content.trim());
-        else done('Ключ или модель не приняли мой запрос. Проверь настройки: ' + ((res.j && res.j.error && res.j.error.message) || 'ошибка API'));
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({messages: [{role:'system', content: sysPrompt()}].concat(hist)})
+    }).then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j.reply) done(j.reply);
+        else fail(j.error || 'Не получилось ответить. Попробуй ещё раз.');
       })
-      .catch(function(){ done('Не получилось дотянуться до API — проверь интернет и ключ в настройках.'); });
+      .catch(function(){ fail('Не получилось связаться с сервером. Проверь интернет и попробуй ещё раз.'); });
   }
   $('send').addEventListener('click', send);
   $('txt').addEventListener('keydown', function(e){ if(e.key === 'Enter') send(); });
@@ -457,8 +495,20 @@
   stepper('muStart','muSteps');
 
   $('apiKey').value = st.apiKey;
+  $('provider').value = st.provider || 'giga';
+  $('orKey').value = st.orKey || '';
+  $('orModel').value = st.orModel || '';
   $('model').value = st.model;
   if(st.voiceOn) $('voiceSw').classList.add('on');
+  $('saveProv').addEventListener('click', function(){
+    st.provider = $('provider').value;
+    st.orKey = $('orKey').value.trim();
+    st.orModel = $('orModel').value.trim();
+    save(); status();
+  });
+  $('provider').addEventListener('change', function(){
+    if(this.value !== 'openrouter'){ save(); status(); }
+  });
   $('saveKey').addEventListener('click', function(){
     st.apiKey = $('apiKey').value.trim();
     st.model = $('model').value.trim() || 'gpt-4o-mini';
