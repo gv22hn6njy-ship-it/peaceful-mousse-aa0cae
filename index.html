@@ -1,73 +1,486 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffeaf2"><title>Рядом • Мира</title><style>
-*{box-sizing:border-box}body{margin:0;color:#482f42;background:radial-gradient(ellipse at 82% 16%,#fbe5f1,transparent 58%),#fff8fa;font:16px/1.48 system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}main{width:min(100%,850px);margin:auto;height:100%;display:flex;flex-direction:column;padding:0 20px;min-height:0}button,input,textarea,select{color:inherit;font:inherit;border:0;border-radius:17px;background:#fff;padding:10px 14px;max-width:100%}button{cursor:pointer;font-size:14px;font-weight:600;transition:.18s}button:hover{box-shadow:0 2px 15px #8f315327;transform:translateY(-1px)}button:disabled{opacity:.55;cursor:default}input,select,textarea{border:1px solid #ebd3df}input[type=checkbox]{accent-color:#a63d71;width:18px;height:18px;vertical-align:middle}textarea{resize:vertical;width:100%}button:focus-visible,textarea:focus-visible{outline:2px solid #ac4677}header,nav,.row,form{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;padding:15px 0}.brand{font:bold 26px Georgia;color:#913963}.brand b{font:24px system-ui}nav button{background:transparent;padding:9px 11px}button.on,.chip{background:#f6d5e6;color:#7e2956}.panic{color:#943045;background:#ffe2e6}.primary{background:#993762;color:white}.hero{background:linear-gradient(112deg,#fbd5e4,#fce7f1 60%,#eee2fa);border-radius:29px;display:flex;align-items:center;gap:18px;padding:0 20px;position:relative}.hero h1{font:normal 30px Georgia;letter-spacing:-.7px;margin:0 0 4px}.hero .end{margin-left:auto;text-align:right}small,#status,#notice{font-size:13px;color:#764f65}#status{font-weight:600}#face{width:128px;max-width:32%;flex:none;filter:drop-shadow(0 6px 6px #97395919)}#head{animation:bob 4s ease-in-out infinite;transform-origin:80px 105px}.eyes{transform-origin:80px 78px;animation:blink 5s infinite}.brow,.mouth{transition:.3s;transform-origin:center;transform-box:fill-box}#face[data-mood=sad] .mouth{transform:scaleY(-.74)}#face[data-mood=sad] .left{transform:rotate(-19deg)}#face[data-mood=sad] .right{transform:rotate(19deg)}#face[data-mood=joy] .mouth{transform:scale(1.45,1.35);fill:#bc5268}#face[data-mood=joy] .eyes{transform:scaleY(.75)}#face[data-mood=joy] .blush{opacity:1}#face[data-mood=think] .left{transform:translateY(-5px)}#face[data-mood=think] .mouth{transform:scale(.7,.4)}#face.listening #head{animation:tilt 2s infinite alternate}#face.speaking .mouth{animation:talk .34s infinite alternate;fill:#a54258}#face.listening .halo{animation:glow 1s infinite alternate}@keyframes glow{to{fill:#fff}}@keyframes talk{from{transform:scale(.8,.35)}to{transform:scale(1,1.6)}}@keyframes tilt{to{transform:rotate(7deg)}}@keyframes blink{0%,53%,58%,100%{transform:scaleY(1)}55%{transform:scaleY(.05)}}@keyframes bob{50%{transform:translateY(-3px) rotate(-2deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-section{flex:1;min-height:0;overflow:auto;padding:14px 0}#talk{display:flex;flex-direction:column;padding:0}#log{flex:1;overflow:auto;scrollbar-width:thin;padding:15px 3px}#log>div,.card{background:white;border-radius:22px;padding:15px 18px;margin:0 0 12px;box-shadow:0 3px 14px #68213e08;overflow-wrap:anywhere;white-space:pre-wrap}#log>div{max-width:86%;width:fit-content;border-bottom-left-radius:5px}#log>.me{margin-left:auto;background:#f9d6e5;border-radius:22px 22px 5px 22px}#log time{display:block;color:#80566b;font-size:11px;margin-bottom:4px}form{background:white;flex-wrap:nowrap;padding:7px;box-shadow:0 4px 26px #93235915;border-radius:25px}form textarea{height:46px;min-width:0;border:0;resize:none}form button{height:46px;flex:none}#notice{padding:4px 8px}footer{padding:9px 0 max(12px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#774c63}h2,h3,p{margin:0 0 12px}h2{font:normal 28px Georgia}.card{white-space:normal}.card button{background:#fce5ef}.card .primary{background:#993762}label{display:block;margin:10px 0}#results p,#entries p{white-space:pre-wrap}.row{margin:6px 0}dialog{border:none;border-radius:26px;width:min(92%,480px);color:inherit}dialog::backdrop{background:#43203677}[hidden]{display:none!important}#mic.on,#call.on{background:#9e3656;color:white}#quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}#quick button{white-space:nowrap}#call{padding:9px 12px}a{color:#98395f}@media(max-width:670px){main{padding:0 10px}header{padding:6px 0;gap:2px}.brand{font-size:20px}nav{width:100%;order:3;justify-content:space-between;gap:0}nav button{font-size:13px;padding:7px 6px}.hero{gap:7px;padding:0 8px;border-radius:21px}.hero h1{font-size:23px}#face{width:93px}.hero .end{max-width:36%}#status,.hero small{font-size:11px}#call{font-size:12px;padding:7px 10px}.panic{padding:6px 10px;font-size:12px}#log>div{max-width:94%;font-size:15px}#quick button{font-size:12px;padding:7px 10px}form{gap:3px}form button{padding:7px 11px}footer{font-size:11px;padding:6px 0}#notice{font-size:12px}}@media(max-height:540px){#face{width:61px}#quick,footer,.hero small{display:none}.hero h1{font-size:18px}header{padding:3px}nav{width:auto;order:0}}
-</style></head><body><main><header><span class="brand"><b>♡</b> Рядом</span><nav><button data-tab="talk" class="on">Беседа</button><button data-tab="memory">Память</button><button data-tab="diary">Дневник</button><button data-tab="practice">Практики</button><button data-tab="settings">Настройки</button></nav><button class="panic" id="sos">Срочная помощь</button></header>
-<section id="talk"><div class="hero"><svg id="face" viewBox="0 0 160 160" role="img" aria-label="Анимированный аватар Миры"><circle class="halo" cx="80" cy="80" r="73" fill="#fff1f6"/><path fill="#d57ca6" d="M16 40q9 0 9-12 0 12 9 12-9 0-9 12 0-12-9-12M127 23q6 0 6-8 0 8 6 8-6 0-6 8 0-8-6-8"/><path fill="#603d51" d="M22 124Q43 95 30 72C26-14 145-8 132 81Q124 101 140 123Q80 171 22 124"/><path fill="#c782ae" d="M23 154Q28 117 80 116T137 154Z"/><path fill="#ffbb9e" d="M65 103h30v20q-14 20-30 0Z"/><path fill="#ffe8ef" d="M65 116l15 15 15-15 13 3q-1 27-28 13-27 14-28-13Z"/><g id="head"><circle cx="80" cy="66" r="54" fill="#603d51"/><g fill="#ffceb2"><circle cx="37" cy="82" r="10"/><circle cx="123" cy="82" r="10"/><rect x="37" y="27" width="86" height="91" rx="41"/></g><path fill="#664056" d="M32 74Q22 10 82 11 133 12 128 78 100 59 93 39 78 62 32 74"/><path fill="none" stroke="#88536a" stroke-width="4" stroke-linecap="round" d="M44 47Q57 25 77 24"/><g fill="none" stroke="#673a49" stroke-linecap="round" stroke-width="3"><path class="brow left" d="M51 67q7-4 14-1"/><path class="brow right" d="M95 66q7-3 14 1"/><path class="mouth" d="M72 96Q80 104 88 96"/></g><g class="eyes" fill="#462a39"><ellipse cx="59" cy="78" rx="4.7" ry="6.4"/><ellipse cx="101" cy="78" rx="4.7" ry="6.4"/><circle fill="white" cx="60" cy="76" r="1.7"/><circle fill="white" cx="102" cy="76" r="1.7"/></g><g class="blush" fill="#fa91a1" opacity=".55"><ellipse cx="51" cy="89" rx="9" ry="4"/><ellipse cx="109" cy="89" rx="9" ry="4"/></g><path fill="#e59282" d="M80 82l-3 7 6 1Z"/><path fill="#f59bc0" d="M108 38q-6-12 4-9l7 6q14-9 10 5 1 11-11 0-13 9-10-2"/></g></svg><div><h1>Мира</h1><div id="status" aria-live="polite">Я здесь</div><small id="mode">Локальный режим</small></div><div class="end"><button id="call">Голосом</button><br><small id="emotion">Спокойствие</small><br><button hidden id="stop">Тише ■</button></div></div><div id="log" role="log"></div><div class="row" id="quick"><button>Просто выслушай</button><button>Меня всё бесит</button><button>Мне тревожно</button><button>Что ты помнишь?</button></div><div id="notice" role="status"></div><form id="send"><button type="button" class="chip" id="mic" aria-label="Диктовать" title="Диктовать"><svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v4M8 23h8"/></svg></button><textarea id="msg" maxlength="3500" placeholder="Что у тебя на душе?" aria-label="Сообщение"></textarea><button class="primary" id="go" aria-label="Отправить">↑</button></form></section>
-<section id="memory" hidden><h2>Память бесед</h2><div class="card"><p id="count"></p><p>История хранится в этом браузере. Для ответа Мира подбирает недавние и похожие реплики. Важное можно закрепить вручную.</p><textarea id="pins" maxlength="2500" placeholder="Как меня называть, что важно знать обо мне…"></textarea><small>Сохраняется автоматически. В режиме API передаётся вместе с контекстом.</small></div><input id="search" type="search" placeholder="Найти в переписке…"><div id="results"></div><button id="more">Ещё</button></section>
-<section id="diary" hidden><h2>Мой дневник</h2><div class="card"><select id="mood"><option>Тяжело</option><option>Тревожно</option><option selected>Спокойно</option><option>Хорошо</option><option>Радостно</option></select><p></p><textarea id="note" rows="4" placeholder="Что сегодня запомнилось?"></textarea><button id="saveNote">Сохранить</button> <small>Дневник не передаётся в чат.</small></div><div id="entries"></div></section>
-<section id="practice" hidden><h2>Небольшая пауза</h2><div id="steps"></div></section>
-<section id="settings" hidden><h2>Настройки</h2><div class="card"><h3>Как общаться</h3><select id="tone"><option>По-дружески</option><option>Мягко, без советов</option><option>Прямо и по делу</option></select><label><input id="swear" type="checkbox" checked> Можно материться, но без оскорблений</label><label><input id="read" type="checkbox"> Читать ответы вслух и в переписке</label><select id="voices" aria-label="Голос"></select> <button id="test">Послушать</button><p></p><small>Для голоса браузер может передавать звук или текст своим сервисам. Само приложение хранит только текст.</small></div><div class="card"><h3>Данные и приватность</h3><label><input id="api" type="checkbox" disabled> Свободный диалог через API</label><small id="apiInfo">Нужен локальный сервер с ключом. При включении текущий текст, закреплённые заметки и фрагменты истории передаются OpenAI. Возможна плата.</small><p></p><p>Данные не зашифрованы приложением. Очистка данных браузера удалит их. Сделай резервную копию перед переездом.</p><div class="row"><button id="backup">Скачать копию</button><button id="restore">Загрузить копию</button><input id="file" type="file" accept=".json" hidden><button id="erase">Стереть всё</button></div></div><div class="card">Мира — виртуальная собеседница для самоподдержки, не дипломированный психолог и не врач.<label>Контакт специалиста<br><input id="contact" placeholder="Имя и телефон"></label></div></section><footer>Мира — виртуальная собеседница, не замена психологу</footer></main>
-<dialog id="help"><h2>Если сейчас небезопасно</h2><p>Если тебе или кому-то рядом грозит опасность или уже причинён вред, позвони в местную экстренную службу (в России — 112). Перейди в безопасное место, отойди от опасных предметов и попроси надёжного человека побыть с тобой.</p><p>Можно сказать: «Мне небезопасно оставаться без помощи. Побудь со мной и помоги вызвать помощь».</p><p id="who"></p><p>Чат не вызывает помощь.</p><button class="chip" id="close">Закрыть</button></dialog><script>const urgentText=`Если опасность близко или вы уже причинили себе вред, прямо сейчас позвоните в местную экстренную службу (в России — 112) или попросите кого-то сделать это за вас. Не ждите ответа в чате.
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мира</title>
+<style>
+  :root{
+    --bg:#141119; --panel:#1e1a28; --panel2:#282233; --line:#39324a;
+    --text:#efeaf7; --muted:#a99fc0; --accent:#a78bfa; --accent2:#f0a3b4;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg); color:var(--text); font:16px/1.5 "PT Sans",Arial,sans-serif;
+    display:flex; flex-direction:column; height:100dvh}
+  button{font:inherit; color:inherit; background:var(--panel2); border:1px solid var(--line);
+    border-radius:14px; padding:10px 14px; cursor:pointer; transition:background .2s, transform .1s}
+  button:active{transform:scale(.97)}
+  button:focus-visible, input:focus-visible, textarea:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  input,textarea{font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:10px 12px; width:100%}
+  ::placeholder{color:#7a7191}
+  .hidden{display:none !important}
 
-Если это безопасно, отойдите от опасных предметов и перейдите туда, где есть другие люди. Напишите тому, кому доверяете: «Мне небезопасно. Пожалуйста, побудь со мной и помоги вызвать помощь». Это приложение не вызывает помощь и не передаёт сообщения специалисту.`;
-const risk=/суицид|самоуб|хочу умер|хочу сдох|не (?:хочу|могу|буду) (?:больше )?жить|нет смысла жить|уйти из жизни|поконч|убить (себя|его|её|ее|их|человека)|убью|повешусь|вскрою|вскрыть вен|самоповреж|режу себя|порезать себя|наглотал|передоз|навредить (себе|другим)|причинить себе|спрыгну|прямо сейчас бь[её]т|меня бьют|угрожает|мне опасно|я в опасности|не хочу просыпаться|лучше бы меня не было|не хочу существовать|устал[аи]? жить|хочу исчезнуть|не могу дышать|боль в груди/i;
+  #gate{margin:auto; max-width:340px; padding:24px; text-align:center}
+  #gate svg{width:72px; height:72px}
+  #gate h1{font-size:24px; margin:10px 0 4px}
+  #gate p{color:var(--muted); font-size:14px}
+  #gate input{margin:18px 0 10px; text-align:center; letter-spacing:3px}
+  #gate .err{color:var(--accent2); font-size:13px; min-height:18px}
 
-const legacy="ryadom.1";
+  header{display:flex; align-items:center; gap:10px; padding:12px 16px;
+    border-bottom:1px solid var(--line); background:var(--panel)}
+  header .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#f0a3b4);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  header b{font-size:18px}
+  header .sub{font-size:12px;color:var(--muted)}
+  header .sos{margin-left:auto; width:44px; height:44px; display:flex; align-items:center; justify-content:center; padding:0;
+    background:#3a1f2a; border-color:#6b3040; color:var(--accent2)}
 
-const $=id=>document.getElementById(id), K='ryadom.mira.v2', S=window.speechSynthesis, R=window.SpeechRecognition||window.webkitSpeechRecognition;
-const field=id=>$(id).value, txt=(id,v)=>$(id).textContent=v, hint=s=>txt('notice',s), state=s=>txt('status',s);
-function add(node,tag,text='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;node.append(e);return e}
-let d={},busy=false,active=false,rec=null,utter=null,voiceList=[],page=40,failed=false,controller=null,version=0;
-function load(x){if(!x||!Array.isArray(x.chat)||!Array.isArray(x.notes))throw Error();const str=v=>typeof v==='string'?v:'';d={chat:x.chat.filter(m=>m&&['assistant','user'].includes(m.role)&&typeof m.content==='string').map(m=>({role:m.role,content:m.content,at:str(m.at)})),notes:x.notes.filter(Boolean).map(n=>({date:str(n.date),body:str(n.body),mood:str(n.mood)})),pins:str(x.pins).slice(0,2500),contact:str(x.contact),tone:[0,1,2].includes(x.tone)?x.tone:0,swear:x.swear!==false,read:x.read===true,voice:str(x.voice)};for(let i of ['contact','pins'])$(i).value=d[i];for(let i of ['read','swear'])$(i).checked=d[i];$('tone').selectedIndex=d.tone}
-load({chat:[],notes:[]});try{let raw=localStorage.getItem(K)||localStorage.getItem(legacy);if(raw)load(JSON.parse(raw))}catch{hint('Не удалось прочитать сохранение. Проверь разрешения браузера.')}
-function save(){try{localStorage.setItem(K,JSON.stringify(d));failed=false}catch{failed=true}if(failed)hint('Не удалось сохранить историю. Скачай копию в настройках до закрытия страницы.');$('count').textContent='Сообщений в памяти: '+d.chat.length+(failed?' • Сохранение недоступно':'')}
-for(let id of ['pins','contact','tone','swear','read'])$(id).oninput=()=>{d[id]=id==='tone'?$(id).selectedIndex:['swear','read'].includes(id)?$(id).checked:field(id);save()};
-function stamp(m){return (m.role==='user'?'Ты':'Мира')+(m.at?'  ·  '+m.at:'')}
-function bubble(m){let e=add($('log'),'div','',m.role==='user'?'me':'');add(e,'time',stamp(m));e.append(document.createTextNode(m.content));$('log').scrollTop=$('log').scrollHeight}
-function draw(){ $('log').replaceChildren();if(!d.chat.length)bubble({role:'assistant',content:'Привет, я Мира. Здесь можно без фильтров. Хочешь выговориться или вместе что-нибудь придумать?'});else d.chat.slice(-80).forEach(bubble)}
-function put(role,content){let m={role,content,at:new Date().toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})};d.chat.push(m);bubble(m);save()}
-function memory(){txt('count','В истории: '+d.chat.length+' сообщений'+(failed?' • Не сохранено':''));$('results').replaceChildren();let v=field('search').trim().toLowerCase(),a=d.chat.map((m,i)=>[m,i]).filter(([m])=>m.content.toLowerCase().includes(v)).reverse();$('more').hidden=a.length<=page;for(let [m,i] of a.slice(0,page)){let e=add($('results'),'div','','card');add(e,'small',stamp(m));add(e,'p',m.content);add(e,'button','Закрепить').onclick=()=>{let t=(d.pins+'\n'+m.content).trim();if(t.length>2500)return alert('В заметках не хватает места. Выбери короткий фрагмент вручную.');$('pins').value=d.pins=t;save();$('pins').focus()};add(e,'button','Удалить').onclick=()=>{if(busy)return alert('Дождись ответа');if(confirm('Удалить эту реплику? Копии в заметках и других сообщениях останутся.')){d.chat.splice(i,1);save();memory();draw()}}}}
-$('search').oninput=()=>{page=40;memory()};$('more').onclick=()=>{page+=40;memory()};
-function words(s){return new Set((s.toLowerCase().replaceAll('ё','е').match(/[а-яa-z0-9]{3,}/g)||[]).filter(w=>!['мне','это','как','что','когда','кто','уже','помнишь','про','тебе','меня','было','тоже','моя','была','для','мой','или','все','она','чем','очень','опять','вот','есть','так','его','почему','быть'].includes(w)).map(w=>w.slice(0,5)))}
-function recall(q,cut){let keys=words(q);return d.chat.slice(0,cut).map((m,i)=>({i,score:m.role==='user'?[...words(m.content)].filter(x=>keys.has(x)).length:0})).filter(t=>t.score).sort((a,b)=>b.score-a.score||b.i-a.i).slice(0,5).map(t=>t.i)}
-function context(q){let a=d.chat,n=Math.max(0,a.length-16),ids=new Set();for(let i of recall(q,n)){ids.add(i);if(i+1<n)ids.add(i+1)}for(let i=0;i<n;i++)if(a[i].role==='user'&&/меня зовут|запомни|мне \d+ лет|называй меня/i.test(a[i].content))ids.add(i);let earlier=[...ids].slice(0,14).sort((a,b)=>a-b).map(i=>a[i]);return earlier.concat(a.slice(n)).map(m=>({role:m.role,content:m.content.slice(0,3500)}))}
-const bad=s=>risk.test(s)||/не хочу больше просыпаться|свести сч[её]ты с жизнью|хочу умереть|хочу себя убить|я не в безопасности|хочу порезаться/i.test(s);
-function feel(s){let m=bad(s)||/груст|злю|ссор|тяж|хренов|обид|плач|плох|бесит|устал|умер|трев|бою|больно|страш|одинок/i.test(s)?'sad':/счаст|здорово|хорош|класс|рад[аыоу!\s]|ура|спасибо|получилось|супер/i.test(s)?'joy':/почему|помн|дума|вопрос|\?/i.test(s)?'think':'calm';$('face').dataset.mood=m;txt('emotion',({sad:'Сочувствие',joy:'Радость',think:'Задумчивость',calm:'Спокойствие'})[m]);return m}
-function local(s,m){let qs=s.toLowerCase(),prev=d.chat.slice(0,-1).filter(t=>t.role==='user'&&!bad(t.content)),last=prev.at(-1)?.content||'',match=recall(s,-1).map(i=>d.chat[i].content).find(t=>t!==s&&!bad(t)),quote=t=>'«'+t.slice(0,130)+(t.length>130?'…':'')+'»';let name=[d.pins,...prev.slice().reverse().map(t=>t.content)].map(v=>v.match(/(?:меня зовут|называй меня)\s+([а-яёa-z-]+)/i)?.[1]).find(Boolean);
-if(/как меня зовут|мо[её] имя/.test(qs))return name?'У меня записано: '+name+'.':'Как тебя называть? Напиши «Меня зовут …».';
-if(/помнишь|что ты помни|о ч[её]м мы|мы говорили/.test(qs)){let t=match||last;return (d.pins?'Закреплено: '+d.pins+'\n':'')+(t?'В нашей переписке есть: '+quote(t)+'. Хочешь продолжить отсюда?':d.pins?'С чего начнём?':'У меня пока нет прошлых реплик для подсказки. В «Памяти» можно записать важное.')}
-if(/меня зовут|называй меня|запомни/.test(qs))return 'Есть, эта реплика в истории. Чтобы всегда учитывать её в свободном диалоге, закрепи её в «Памяти».';
-if(/просто выслушай|без советов|выговориться/.test(qs))return 'Давай без советов. Пиши как есть, даже если всё вперемешку.';
-if(/^(привет|здравствуй|хай)/.test(qs))return 'Привет'+(name?', '+name:'')+'! Как ты сегодня?';
-let intro=match&&match!==last?'Ты уже пишешь об этом: '+quote(match)+'. Если это связано, можем продолжить. ':'';
-if(d.tone===1||/просто выслушай|без советов/i.test(last))return intro+['Я слушаю. Можешь не подбирать слова.','Расскажи ещё, если хочется. Я не буду спешить с советами.','Можно сделать паузу. Что ещё хочется сказать?'][prev.length%3];
-let rough=d.swear&&d.tone===0;
-if(/бесит|злит|злюсь|заеб|достал|пиздец|бляд|блять|нахуй/.test(qs))return intro+(rough?'Бля, похоже, тебя уже реально достало. ':'Похоже, терпение на исходе. ')+'Что стало последней каплей?';
-if(/паник|трев|бою|страш/.test(qs))return intro+'Давай на секунду замедлимся. Если сейчас безопасно, почувствуй опору под ногами. Что больше всего пугает прямо сейчас?';
-if(/устал|нет сил|выгор/.test(qs))return intro+(rough?'Чёрт, как же это выматывает. ':'Похоже, сил совсем мало. ')+'Что из дел можно отложить хотя бы до завтра?';
-if(m==='joy')return (rough&&/получилось|ура/.test(qs)?'Охренеть, получилось! ':'Рада за тебя! ')+'Что особенно хочется запомнить в этом моменте?';
-if(m==='sad')return intro+'Мне жаль, что тебе сейчас так непросто. Хочется поговорить об этом или просто немного побыть тут?';
-if(d.tone===2)return intro+'Давай конкретно: что сейчас в твоих силах, а что от тебя не зависит?';
-return intro+['Что в этой истории для тебя сейчас самое важное?','Как ты себя чувствуешь, когда об этом говоришь?','А чего бы тебе хотелось вместо этого?','Хочешь вместе поискать маленький следующий шаг или пока просто поговорим?'][prev.length%4]}
-function voices(){if(!S)return;voiceList=S.getVoices().filter(v=>/^ru/i.test(v.lang));$('voices').replaceChildren(new Option('Русский голос по умолчанию',''));voiceList.forEach(v=>$('voices').add(new Option(v.name,v.voiceURI)));$('voices').value=voiceList.some(v=>v.voiceURI===d.voice)?d.voice:''}
-voices();if(S)S.onvoiceschanged=voices;$('voices').onchange=()=>{d.voice=field('voices');save()};
-function silence(){utter=null;S?.cancel();$('face').classList.remove('speaking');$('stop').hidden=true}
-function end(msg=''){active=false;let r=rec;rec=null;if(r)try{r.abort()}catch{}silence();$('face').classList.remove('listening');$('mic').classList.remove('on');$('call').classList.remove('on');txt('call','Голосом');state(busy?'Думаю…':'Я здесь');if(!failed)hint(msg)}
-function speak(t){if(!S||!window.SpeechSynthesisUtterance)return end('Озвучка недоступна в этом браузере.');silence();let u=utter=new SpeechSynthesisUtterance(t);u.lang='ru-RU';let v=voiceList.find(v=>v.voiceURI===d.voice)||voiceList[0];if(v)u.voice=v;u.rate=.98;state('Говорю…');$('face').classList.add('speaking');$('stop').hidden=false;u.onend=()=>{if(u!==utter)return;utter=null;$('stop').hidden=true;$('face').classList.remove('speaking');state('Я здесь');if(active)listen()};u.onerror=()=>{if(u===utter)end('Не удалось озвучить ответ. Проверь русский голос системы.')};try{S.speak(u)}catch{end('Голос недоступен.')}}
-function listen(){if(busy||rec)return;if(!R)return end('Нет распознавания речи. Попробуй Chrome на компьютере или микрофон клавиатуры.');silence();let r;try{r=rec=new R();r.lang='ru-RU';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;let base=field('msg').trim(),heard='';$('mic').classList.add('on');$('face').classList.add('listening');state('Слушаю…');r.onresult=e=>{if(rec!==r)return;heard=Array.from(e.results).map(x=>x[0].transcript).join(' ').trim();$('msg').value=(base+' '+heard).trim().slice(0,3500)};r.onerror=e=>{if(rec===r)end(({ 'no-speech':'Речь не услышала. Попробуй ещё раз.',network:'Сервис речи недоступен. Проверь интернет.', 'not-allowed':'Разреши доступ к микрофону в браузере.'})[e.error]||'Микрофон недоступен. Проверь разрешения.')};r.onend=()=>{if(rec!==r)return;rec=null;$('face').classList.remove('listening');$('mic').classList.remove('on');state('Я здесь');if(!heard)return end('Речь не распознана. Попробуй ещё раз.');if(active)send();else hint('Проверь текст и нажми ↑.')};r.start()}catch{end('Не удалось включить микрофон. Попробуй запуск через server.py.')}}
-function consent(){return confirm('Браузер может отправлять речь своему сервису. В режиме «Голосом» фразы отправляются после паузы, ответы читаются вслух и микрофон снова включается до нажатия «Завершить». Продолжить?')}
-$('mic').onclick=()=>{if(active||rec){if(active)end();else try{rec.stop()}catch{end()}return}if(!busy&&consent())listen()};$('call').onclick=()=>{if(active||rec)return end();if(busy)return;if(field('msg').trim())return hint('Сначала отправь или убери текст из поля.');if(!S||!R)return end('Для голосового диалога попробуй Chrome на компьютере.');if(!consent())return;active=true;txt('call','Завершить');$('call').classList.add('on');listen()};$('stop').onclick=()=>end();$('test').onclick=()=>speak('Привет, я Мира. Как прошёл твой день?');document.addEventListener('visibilitychange',()=>{if(document.hidden)end()});window.addEventListener('pagehide',()=>end());
-async function send(){let s=field('msg').trim().slice(0,3500);if(!s||busy)return;if(rec)end();silence();if(!failed)hint('');$('msg').value='';let token=version;put('user',s);busy=true;$('go').disabled=true;state('Думаю…');let m=feel(s),answer,emergency=bad(s),cloud=$('api').checked;
-if(emergency){answer=urgentText;end()}else if(cloud){controller=new AbortController();let timeout=setTimeout(()=>controller?.abort(),44000);try{let res=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:context(s),tone:field('tone'),pins:d.pins,swear:d.swear}),signal:controller.signal});if(!res.ok)throw Error();answer=(await res.json()).text;if(!answer)throw Error()}catch{answer='API не ответил. Локальная подсказка: '+local(s,m)}finally{clearTimeout(timeout);controller=null}}else{answer=local(s,m);await new Promise(ok=>setTimeout(ok,330))}
-if(token!==version)return;put('assistant',answer);busy=false;$('go').disabled=false;state('Я здесь');if(!$('memory').hidden)memory();if(!$('talk').hidden&&!document.hidden&&(active||d.read))speak(answer)}
-$('send').onsubmit=e=>{e.preventDefault();send()};$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};for(let b of $('quick').children)b.onclick=()=>{if(!busy){$('msg').value=b.textContent;send()}};
-function entries(){$('entries').replaceChildren();d.notes.forEach((v,i)=>{let e=add($('entries'),'div','','card');add(e,'strong',v.date+' · '+v.mood);add(e,'p',v.body);add(e,'button','Удалить').onclick=()=>{if(confirm('Удалить запись?')){d.notes.splice(i,1);entries();save()}}})}
-$('saveNote').onclick=()=>{d.notes.unshift({date:new Date().toLocaleString('ru-RU'),body:field('note'),mood:field('mood')});$('note').value='';entries();save()};
-for(let [name,...a] of [['Здесь и сейчас','Почувствуй стопы на полу. Можно остановиться в любой момент.','Назови три предмета вокруг.','Отметь два звука и одно ощущение в теле. Как ты сейчас?'],['Проверить мысль','Что случилось? Отдели факты от догадок.','Какая мысль пришла первой? Какие факты за неё, а какие против?','Что бы ты сказала или сказал об этом другу?'],['Перед встречей с психологом','С чем хочется прийти на встречу?','Вспомни один недавний пример и как он влияет на твою жизнь.','Запиши свои вопросы о квалификации, методах, цене и конфиденциальности.']]){let e=add($('steps'),'div','','card');add(e,'h3',name);let z=add(e,'p'),b=add(e,'button','Начать'),n=0;b.onclick=()=>{z.textContent=a[n++]||'';if(n>a.length)n=0;b.textContent=n===a.length?'Готово':n?'Дальше':'Начать'}}
-for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{end();let id=b.dataset.tab;for(let e of document.querySelectorAll('section'))e.hidden=e.id!==id;for(let e of document.querySelectorAll('nav button'))e.classList.toggle('on',b===e);if(id==='memory')memory();if(id==='diary')entries();if(id==='talk')draw()};
-$('sos').onclick=()=>{end();txt('who',d.contact);$('help').showModal()};$('close').onclick=()=>$('help').close();
-$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='Mira-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-$('restore').onclick=()=>$('file').click();$('file').onchange=async()=>{let f=$('file').files[0];$('file').value='';if(!f||busy||!confirm('Заменить текущую историю, записи и настройки содержимым копии?'))return;try{let x=JSON.parse(await f.text());if(busy)return;end();load(x);save();draw();entries();memory();voices();alert(failed?'Не хватило места для сохранения.':'Копия загружена.')}catch{alert('Не удалось прочитать копию')}};
-$('erase').onclick=()=>{if(!confirm('Стереть историю, заметки, дневник, контакт и настройки обеих версий в этом браузере? Файлы копий останутся.'))return;version++;controller?.abort();end();try{localStorage.removeItem(K);localStorage.removeItem(legacy);location.reload()}catch{alert('Удали данные сайта через настройки браузера.')}};
-$('api').onchange=()=>{if($('api').checked&&!confirm('Передавать текст, заметки памяти и выбранные реплики в OpenAI API для ответов? Возможна плата.'))$('api').checked=false;txt('mode',$('api').checked?'Диалог с ИИ':'Локальный режим')};if(location.origin==='http://127.0.0.1:8765')fetch('/ready').then(r=>r.json()).then(ok=>{if(ok)$('api').disabled=false}).catch(()=>{});draw();
-</script></body></html>
+  main{flex:1; overflow-y:auto; padding:16px; padding-bottom:12px; min-height:0}
+
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .chips button{font-size:13px; padding:7px 12px; border-radius:999px; color:var(--muted)}
+
+  #msgs{display:flex; flex-direction:column; gap:10px; min-height:150px}
+  .msg{max-width:82%; padding:10px 14px; border-radius:16px; white-space:pre-wrap; overflow-wrap:anywhere}
+  .msg.me{align-self:flex-end; background:var(--accent); color:#1c1430; border-bottom-right-radius:5px}
+  .msg.mira{align-self:flex-start; background:var(--panel2); border-bottom-left-radius:5px}
+  .msg .who{display:block; font-size:11px; color:var(--muted); margin-bottom:2px}
+  .typing{color:var(--muted); font-size:14px; padding:2px 6px}
+
+  .inputrow{display:flex; gap:8px; padding-top:10px}
+  .inputrow input{flex:1}
+  .inputrow button{width:48px; height:48px; padding:0; flex:none; display:flex; align-items:center; justify-content:center}
+  #mic.rec{background:#5a3a4a; border-color:var(--accent2)}
+
+  nav{display:flex; border-top:1px solid var(--line); background:var(--panel)}
+  nav button{flex:1; background:none; border:none; border-radius:0; padding:8px 2px 10px;
+    display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--muted); font-size:11px}
+  nav button svg{width:22px; height:22px}
+  nav button.on{color:var(--accent)}
+
+  .panel h2{font-size:20px; margin:2px 0 4px}
+  .panel .hint{color:var(--muted); font-size:13px; margin:0 0 14px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px}
+  .card h3{margin:0 0 6px; font-size:16px}
+  .card p{margin:0 0 8px; font-size:14px; color:var(--muted)}
+  .row{display:flex; gap:8px; margin-top:10px}
+  .row input{flex:1}
+  .item{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; background:var(--panel2);
+    border-radius:12px; margin-bottom:8px}
+  .item .txt{flex:1; overflow-wrap:anywhere}
+  .item .when{font-size:11px; color:var(--muted)}
+  .item .del{background:none; border:none; color:var(--muted); padding:2px; flex:none; font-size:18px}
+  .item .del:hover{color:var(--accent2)}
+
+  .breath{display:flex; flex-direction:column; align-items:center; padding:18px 0}
+  .circle{width:150px; height:150px; border-radius:50%; background:linear-gradient(135deg,#a78bfa,#f0a3b4);
+    display:flex; align-items:center; justify-content:center; text-align:center; font-size:17px; color:#1c1430;
+    transition:transform 4s ease-in-out; margin:10px 0}
+  .steps{list-style:none; margin:10px 0 0; padding:0}
+  .steps li{padding:8px 12px; border-radius:10px; color:var(--muted); font-size:14px}
+  .steps li.on{background:var(--panel2); color:var(--text)}
+  .steps li.done{color:#7ddba3}
+
+  .toggle{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0;
+    border-bottom:1px solid var(--line)}
+  .toggle:last-child{border-bottom:none}
+  .switch{width:50px; height:28px; border-radius:999px; background:var(--panel2); border:1px solid var(--line);
+    position:relative; flex:none}
+  .switch i{position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%;
+    background:var(--muted); transition:left .2s, background .2s}
+  .switch.on i{left:25px; background:var(--accent)}
+  .note{font-size:12px; color:var(--muted)}
+  .danger{border-color:#6b3040; color:var(--accent2)}
+
+  .sos-list{list-style:none; padding:0; margin:0}
+  .sos-list li{margin-bottom:12px; font-size:15px}
+  .sos-list a{color:var(--accent); font-weight:bold; text-decoration:none}
+  @media (prefers-reduced-motion: reduce){.circle{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#a78bfa" opacity=".15"/><circle cx="24" cy="26" r="4" fill="#a78bfa"/><circle cx="40" cy="26" r="4" fill="#a78bfa"/><path d="M22 40c3 5 8 7 10 7s7-2 10-7" stroke="#f0a3b4" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <h1>Мира</h1>
+  <p>Тихое место для тебя. Введи пароль, чтобы войти.</p>
+  <input id="pass" type="password" inputmode="text" autocomplete="off" placeholder="Пароль">
+  <div class="err" id="passErr"></div>
+  <button id="enter" style="width:100%">Войти</button>
+</div>
+
+<div id="app" class="hidden" style="display:flex; flex-direction:column; flex:1; min-height:0">
+  <header>
+    <div class="avatar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="9" cy="10" r="1.6" fill="#1c1430"/><circle cx="15" cy="10" r="1.6" fill="#1c1430"/><path d="M8.5 15c1.2 1.4 2.4 2 3.5 2s2.3-.6 3.5-2" stroke="#1c1430" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+    <div><b>Мира</b><div class="sub" id="status">Локальный режим</div></div>
+    <button class="sos" id="btnSos" aria-label="Срочная помощь">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l9 16H3z" fill="none" stroke="#f0a3b4" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4" stroke="#f0a3b4" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.1" fill="#f0a3b4"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section id="view-chat" class="panel">
+      <div class="chips">
+        <button>Просто выслушай</button>
+        <button>Меня всё бесит</button>
+        <button>Мне тревожно</button>
+        <button>Что ты помнишь?</button>
+      </div>
+      <div id="msgs" aria-live="polite"></div>
+      <div class="inputrow">
+        <button id="mic" aria-label="Говорить"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+        <input id="txt" placeholder="Напиши что-нибудь…" autocomplete="off">
+        <button id="send" aria-label="Отправить"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12l18-8-6 8 6 8z" fill="currentColor"/></svg></button>
+      </div>
+    </section>
+
+    <section id="view-memory" class="panel hidden">
+      <h2>Память</h2>
+      <p class="hint">То, что Мира помнит о тебе. Она берёт это с собой в разговор.</p>
+      <div class="row"><input id="memTxt" placeholder="Например: люблю гулять у озера"><button id="memAdd">Добавить</button></div>
+      <div id="memList" style="margin-top:14px"></div>
+    </section>
+
+    <section id="view-diary" class="panel hidden">
+      <h2>Дневник</h2>
+      <p class="hint">Место для мыслей. Никто, кроме тебя, их не увидит — всё живёт в этом телефоне.</p>
+      <textarea id="diaryTxt" rows="4" placeholder="Как прошёл день?"></textarea>
+      <div class="row"><button id="diaryAdd" style="flex:1">Сохранить запись</button></div>
+      <div id="diaryList" style="margin-top:14px"></div>
+    </section>
+
+    <section id="view-practices" class="panel hidden">
+      <h2>Практики</h2>
+      <p class="hint">Короткие упражнения, чтобы вернуть себя в тихое состояние.</p>
+      <div class="card">
+        <h3>Спокойствие: дыхание 4–7–8</h3>
+        <p>Вдох на 4 счёта, задержка на 7, выдох на 8. Три круга — и тело обычно отзывается.</p>
+        <button id="brStart">Начать</button>
+        <div class="breath hidden" id="breathBox"><div class="circle" id="brCircle">Готовы?</div><div class="note" id="brCount"></div></div>
+      </div>
+      <div class="card">
+        <h3>Заземление 5–4–3–2–1</h3>
+        <p>Назови про себя: 5 предметов, которые видишь, 4 звука, 3 прикосновения, 2 запаха, 1 вкус.</p>
+        <button id="grStart">Начать</button>
+        <ul class="steps hidden" id="grSteps">
+          <li>5 предметов, которые видишь вокруг</li>
+          <li>4 звука, которые слышишь</li>
+          <li>3 прикосновения: одежда, опора под телом</li>
+          <li>2 запаха в воздухе</li>
+          <li>1 вкус во рту</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Расслабление мышц</h3>
+        <p>Напрягай и отпускай группы мышц сверху вниз. На каждый шаг — 10 секунд.</p>
+        <button id="muStart">Начать</button>
+        <ul class="steps hidden" id="muSteps">
+          <li>Сожми кулаки… и отпусти</li>
+          <li>Напряги плечи… и отпусти</li>
+          <li>Сожми лицо, зажмурься… и отпусти</li>
+          <li>Напряги живот… и отпусти</li>
+          <li>Напряги ноги, потяни носки… и отпусти</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="view-settings" class="panel hidden">
+      <h2>Настройки</h2>
+      <p class="hint">Всё хранится только в этом браузере, никуда не уходит.</p>
+      <div class="card">
+        <h3>Свободный диалог через API</h3>
+        <p class="note">Вставь свой ключ OpenAI (начинается с sk-). Он остаётся в телефоне. Тогда Мира отвечает по-настоящему, а не локальными фразами.</p>
+        <input id="apiKey" type="password" placeholder="Ключ OpenAI (sk-…)" autocomplete="off">
+        <div class="row"><input id="model" placeholder="Модель: gpt-4o-mini"></div>
+        <div class="row"><button id="saveKey" style="flex:1">Сохранить</button></div>
+        <div class="toggle"><span>Озвучивать ответы</span><button class="switch" id="voiceSw" aria-label="Озвучивать ответы"><i></i></button></div>
+      </div>
+      <div class="card">
+        <h3>Пароль</h3>
+        <p class="note">Сейчас пароль: gertruda123. Можешь поменять на свой.</p>
+        <div class="row"><input id="newPass" placeholder="Новый пароль"><button id="savePass">Сменить</button></div>
+      </div>
+      <div class="card">
+        <h3>Данные</h3>
+        <button class="danger" id="wipe">Стереть всё: память, дневник, переписку</button>
+      </div>
+    </section>
+
+    <section id="view-sos" class="panel hidden">
+      <h2>Срочная помощь</h2>
+      <p class="hint">Если сейчас по-настоящему плохо — ты не обязана справляться в одиночку.</p>
+      <div class="card">
+        <ul class="sos-list">
+          <li>Если есть угроза жизни — звони <a href="tel:112">112</a>, это единый номер экстренных служб.</li>
+          <li>Доверься живому человеку: близкому, врачу, психологу. Один разговор меняет очень многое.</li>
+          <li>Убери от себя то, чем можно навредить, и останься рядом с кем-то.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Пока ждёшь помощи</h3>
+        <p>Дыши со мной: вдох на 4, выдох на 6. Медленно. Я рядом — вкладка «Практики».</p>
+        <button id="sosBack">Вернуться</button>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-view="chat" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Беседа</button>
+    <button data-view="memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.2 4.5L19 9.3l-3.5 3.4.8 5-4.3-2.3L7.7 17.7l.8-5L5 9.3l4.8-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Память</button>
+    <button data-view="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9h6M9 13h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Дневник</button>
+    <button data-view="practices"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 5c3 3 3 11 0 14M12 5c-3 3-3 11 0 14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Практики</button>
+    <button data-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Настройки</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var DEFAULT_PASS = 'gertruda123';
+  var LS = 'mira_state_v1';
+  var st = {pass: DEFAULT_PASS, apiKey:'', model:'gpt-4o-mini', voiceOn:false,
+            memories:[], diary:[], msgs:[]};
+  try{ var raw = localStorage.getItem(LS); if(raw){ var p = JSON.parse(raw);
+    for(var k in st){ if(p[k] !== undefined) st[k] = p[k]; } } }catch(e){}
+  function save(){ try{ localStorage.setItem(LS, JSON.stringify(st)); }catch(e){} }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var views = ['chat','memory','diary','practices','settings','sos'];
+
+  function unlock(){
+    if($('pass').value === st.pass){
+      $('gate').classList.add('hidden');
+      $('app').classList.remove('hidden');
+      renderAll();
+    } else {
+      $('passErr').textContent = 'Не тот пароль. Подсказка в настройках Миры: gertruda123';
+    }
+  }
+  $('enter').addEventListener('click', unlock);
+  $('pass').addEventListener('keydown', function(e){ if(e.key === 'Enter') unlock(); });
+
+  document.querySelectorAll('nav button').forEach(function(b){
+    b.addEventListener('click', function(){ showView(b.dataset.view); });
+  });
+  $('btnSos').addEventListener('click', function(){ showView('sos'); });
+  $('sosBack').addEventListener('click', function(){ showView('chat'); });
+  function showView(v){
+    views.forEach(function(n){ $('view-'+n).classList.toggle('hidden', n !== v); });
+    document.querySelectorAll('nav button').forEach(function(b){
+      b.classList.toggle('on', b.dataset.view === v);
+    });
+    $('main').scrollTop = 0;
+  }
+
+  var quick = [
+    'Просто выслушай меня, не советуй пока. Я хочу выговориться.',
+    'Меня всё бесит сегодня. Помоги разобраться, что с этим делать.',
+    'Мне тревожно. Проведи меня через это, пожалуйста.',
+    'Что ты помнишь обо мне? Расскажи кратко.'
+  ];
+  document.querySelectorAll('.chips button').forEach(function(b, i){
+    b.addEventListener('click', function(){ $('txt').value = quick[i]; $('txt').focus(); });
+  });
+
+  function status(){ $('status').textContent = st.apiKey ? 'Свободный диалог через API' : 'Локальный режим'; }
+  function bubble(cls, who, text){
+    var d = document.createElement('div');
+    d.className = 'msg ' + cls;
+    var w = document.createElement('span'); w.className = 'who'; w.textContent = who;
+    var t = document.createElement('span'); t.textContent = text;
+    d.appendChild(w); d.appendChild(t);
+    $('msgs').appendChild(d);
+    $('main').scrollTop = $('main').scrollHeight;
+    return d;
+  }
+  function renderMsgs(){
+    $('msgs').innerHTML = '';
+    if(!st.msgs.length){
+      bubble('mira','Мира','Я здесь. Пиши или говори — я выслушаю. Если тревожно, попробуй вкладку «Практики».');
+      return;
+    }
+    st.msgs.forEach(function(m){ bubble(m.role === 'user' ? 'me' : 'mira', m.role === 'user' ? 'Ты' : 'Мира', m.text); });
+  }
+
+  function localReply(text){
+    var t = text.toLowerCase();
+    if(t.indexOf('тревож') >= 0 || t.indexOf('страшно') >= 0)
+      return 'Слышу тебя. Тревога — это волна: она поднимается и обязательно опускается. Давай подышим: вдох на четыре, выдох на шесть. Что сейчас тревога говорит тебе?';
+    if(t.indexOf('бесит') >= 0 || t.indexOf('злюсь') >= 0 || t.indexOf('злит') >= 0)
+      return 'Злость — честное чувство, у неё всегда есть причина. Расскажи, где именно сегодня всё сорвалось? Я никуда не спешу.';
+    if(t.indexOf('помнишь') >= 0)
+      return st.memories.length
+        ? 'Вот что я помню: ' + st.memories.map(function(m){ return m.text; }).join('; ') + '.'
+        : 'Я пока ничего не записала в память. Добавь пару фактов о себе во вкладке «Память» — и я буду помнить их всегда.';
+    if(t.indexOf('выслушай') >= 0)
+      return 'Я слушаю. Ничего не советую, просто рядом. Продолжай — я никуда не денусь.';
+    return 'Я тебя слышу. Расскажи чуть больше — что за этим стоит? В локальном режиме я отвечаю простыми фразами; чтобы разговор стал глубже, добавь ключ OpenAI в настройках.';
+  }
+
+  function sysPrompt(){
+    var mem = st.memories.length ? ' Ты помнишь о человеке: ' + st.memories.map(function(m){ return m.text; }).join('; ') + '.' : '';
+    return 'Ты — Мира, тёплая виртуальная собеседница для поддержки. Говори по-русски, коротко и тепло, без нотаций и диагнозов. Задавай по одному вопросу за раз. Ты не замена психологу: если человек в опасности, мягко предложи обратиться за живой помощью.' + mem;
+  }
+
+  function send(){
+    var text = $('txt').value.trim();
+    if(!text) return;
+    $('txt').value = '';
+    st.msgs.push({role:'user', text:text});
+    bubble('me','Ты',text);
+    save();
+    var typing = document.createElement('div');
+    typing.className = 'typing'; typing.textContent = 'Мира печатает…';
+    $('msgs').appendChild(typing);
+    $('main').scrollTop = $('main').scrollHeight;
+
+    function done(reply){
+      typing.remove();
+      st.msgs.push({role:'mira', text:reply});
+      bubble('mira','Мира',reply);
+      save();
+      if(st.voiceOn && 'speechSynthesis' in window){
+        try{ var u = new SpeechSynthesisUtterance(reply);
+          u.lang = 'ru-RU'; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
+      }
+    }
+    if(!st.apiKey){ setTimeout(function(){ done(localReply(text)); }, 600); return; }
+    var hist = st.msgs.slice(-12).map(function(m){ return {role: m.role === 'user' ? 'user' : 'assistant', content: m.text}; });
+    fetch('https://api.openai.com/v1/chat/completions', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer ' + st.apiKey},
+      body: JSON.stringify({model: st.model || 'gpt-4o-mini', messages: [{role:'system', content: sysPrompt()}].concat(hist), max_tokens: 400, temperature: 0.8})
+    }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(res){
+        if(res.ok && res.j.choices && res.j.choices[0]) done(res.j.choices[0].message.content.trim());
+        else done('Ключ или модель не приняли мой запрос. Проверь настройки: ' + ((res.j && res.j.error && res.j.error.message) || 'ошибка API'));
+      })
+      .catch(function(){ done('Не получилось дотянуться до API — проверь интернет и ключ в настройках.'); });
+  }
+  $('send').addEventListener('click', send);
+  $('txt').addEventListener('keydown', function(e){ if(e.key === 'Enter') send(); });
+
+  var rec = null, recOn = false;
+  $('mic').addEventListener('click', function(){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){ $('txt').placeholder = 'Голос не поддержан этим браузером — пиши текстом'; return; }
+    if(recOn){ try{ rec.stop(); }catch(e){} return; }
+    rec = new SR(); rec.lang = 'ru-RU'; rec.interimResults = false;
+    rec.onresult = function(e){ $('txt').value = e.results[0][0].transcript; send(); };
+    rec.onend = function(){ recOn = false; $('mic').classList.remove('rec'); $('txt').placeholder = 'Напиши что-нибудь…'; };
+    rec.onerror = function(){ recOn = false; $('mic').classList.remove('rec'); };
+    try{ rec.start(); recOn = true; $('mic').classList.add('rec'); $('txt').placeholder = 'Слушаю…'; }catch(e){}
+  });
+
+  function renderMem(){
+    var box = $('memList'); box.innerHTML = '';
+    if(!st.memories.length){ var p = document.createElement('p'); p.className='hint'; p.textContent='Пока пусто.'; box.appendChild(p); }
+    st.memories.forEach(function(m, i){
+      var d = document.createElement('div'); d.className = 'item';
+      var t = document.createElement('div'); t.className = 'txt'; t.textContent = m.text;
+      var x = document.createElement('button'); x.className = 'del'; x.setAttribute('aria-label','Удалить'); x.textContent = '×';
+      x.addEventListener('click', function(){ st.memories.splice(i,1); save(); renderMem(); });
+      d.appendChild(t); d.appendChild(x); box.appendChild(d);
+    });
+  }
+  $('memAdd').addEventListener('click', function(){
+    var v = $('memTxt').value.trim(); if(!v) return;
+    st.memories.push({text:v}); $('memTxt').value=''; save(); renderMem();
+  });
+  $('memTxt').addEventListener('keydown', function(e){ if(e.key==='Enter') $('memAdd').click(); });
+
+  function fmt(d){ var z = function(n){ return (n<10?'0':'')+n; };
+    return d.getFullYear()+'.'+z(d.getMonth()+1)+'.'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()); }
+  function renderDiary(){
+    var box = $('diaryList'); box.innerHTML = '';
+    if(!st.diary.length){ var p = document.createElement('p'); p.className='hint'; p.textContent='Пока тихо. Первая запись — самая трудная и самая важная.'; box.appendChild(p); }
+    st.diary.forEach(function(m, i){
+      var d = document.createElement('div'); d.className = 'item';
+      var t = document.createElement('div'); t.className = 'txt';
+      var w = document.createElement('div'); w.className = 'when'; w.textContent = fmt(new Date(m.ts));
+      var s = document.createElement('div'); s.textContent = m.text;
+      t.appendChild(w); t.appendChild(s);
+      var x = document.createElement('button'); x.className = 'del'; x.setAttribute('aria-label','Удалить'); x.textContent = '×';
+      x.addEventListener('click', function(){ st.diary.splice(i,1); save(); renderDiary(); });
+      d.appendChild(t); d.appendChild(x); box.appendChild(d);
+    });
+  }
+  $('diaryAdd').addEventListener('click', function(){
+    var v = $('diaryTxt').value.trim(); if(!v) return;
+    st.diary.unshift({text:v, ts:Date.now()}); $('diaryTxt').value=''; save(); renderDiary();
+  });
+
+  var brTimer = null;
+  $('brStart').addEventListener('click', function(){
+    var box = $('breathBox'), c = $('brCircle'), cnt = $('brCount');
+    if(brTimer){ clearInterval(brTimer); brTimer = null; c.style.transform='scale(1)';
+      box.classList.add('hidden'); $('brStart').textContent='Начать'; return; }
+    box.classList.remove('hidden'); $('brStart').textContent='Стоп';
+    var phase = 0, round = 0, left = 0;
+    function step(){
+      var phases = [['Вдох…',4,1.4],['Держи…',7,1.4],['Медленный выдох…',8,1]];
+      if(left === 0){
+        if(phase === 0){
+          round++;
+          if(round > 3){ clearInterval(brTimer); brTimer=null; c.style.transform='scale(1)';
+            c.textContent='Готово'; cnt.textContent='Три круга позади. Заметь, как тело сейчас.'; $('brStart').textContent='Начать'; return; }
+        }
+        c.textContent = phases[phase][0]; left = phases[phase][1];
+        c.style.transform = phase === 2 ? 'scale(1)' : 'scale(' + phases[phase][2] + ')';
+      }
+      cnt.textContent = 'Круг ' + round + ' из 3 · осталось ' + left;
+      left--;
+      if(left < 0){ phase = (phase + 1) % 3; left = 0; }
+    }
+    step(); brTimer = setInterval(step, 1000);
+  });
+
+  function stepper(btnId, boxId){
+    var items = null, idx = -1, t = null;
+    $(btnId).addEventListener('click', function(){
+      var box = $(boxId);
+      if(items){ items[idx].classList.remove('on'); items.forEach(function(li){ li.classList.remove('done'); });
+        box.classList.add('hidden'); items = null; clearTimeout(t); $(btnId).textContent = 'Начать'; return; }
+      box.classList.remove('hidden'); items = [].slice.call(box.querySelectorAll('li')); idx = -1;
+      $(btnId).textContent = 'Стоп';
+      (function next(){
+        if(idx >= 0) items[idx].classList.remove('on','done');
+        idx++;
+        if(idx >= items.length){ items.forEach(function(li){ li.classList.add('done'); });
+          items = null; clearTimeout(t); $(btnId).textContent='Начать'; return; }
+        items[idx].classList.add('on'); t = setTimeout(next, 10000);
+      })();
+    });
+  }
+  stepper('grStart','grSteps');
+  stepper('muStart','muSteps');
+
+  $('apiKey').value = st.apiKey;
+  $('model').value = st.model;
+  if(st.voiceOn) $('voiceSw').classList.add('on');
+  $('saveKey').addEventListener('click', function(){
+    st.apiKey = $('apiKey').value.trim();
+    st.model = $('model').value.trim() || 'gpt-4o-mini';
+    save(); status();
+  });
+  $('voiceSw').addEventListener('click', function(){
+    st.voiceOn = !st.voiceOn; this.classList.toggle('on', st.voiceOn); save();
+  });
+  $('savePass').addEventListener('click', function(){
+    var v = $('newPass').value.trim(); if(!v) return;
+    st.pass = v; $('newPass').value = ''; save();
+  });
+  $('wipe').addEventListener('click', function(){
+    if(this.dataset.arm){
+      st.memories = []; st.diary = []; st.msgs = []; save(); renderAll(); delete this.dataset.arm;
+      this.textContent = 'Стереть всё: память, дневник, переписку';
+    } else { this.dataset.arm = '1'; this.textContent = 'Точно стереть? Нажми ещё раз'; }
+  });
+
+  function renderAll(){ renderMsgs(); renderMem(); renderDiary(); status(); }
+})();
+</script>
+</body>
+</html>
